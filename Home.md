@@ -1,9 +1,10 @@
 # CulvertProxy Wiki
 
 <img src="assets/culvertproxy-icon.png" width="72" alt="CulvertProxy">
+
 CulvertProxy 是 Nexsteaduser 的 Windows 11 进程级代理客户端。它在 Winsock 层接管应用的 TCP 连接，按进程、域名、IP 和端口分流到 SOCKS5 / HTTP 上游，并把 DNS、链路伪装和失败关闭放在同一套规则里。
 
-**当前版本：v1.0.0**  
+**当前版本：v1.0.2**  
 **运行平台：Windows 11 24H2（26100）或更高，x64**
 
 [下载最新版](https://github.com/Tinmc189623/CulvertProxy/releases/latest) · [在线主页](https://tinmc189623.github.io/CulvertProxy/) · [源码](https://github.com/Tinmc189623/CulvertProxy) · [安全策略](https://github.com/Tinmc189623/CulvertProxy/blob/main/SECURITY.md)
@@ -22,8 +23,10 @@ CulvertProxy 是 Nexsteaduser 的 Windows 11 进程级代理客户端。它在 W
 
 ## 项目状态
 
-- 60 个单元与集成测试
+- 66 个单元与集成测试
 - 原生注入冒烟覆盖宽字符 DNS、IPv6 fake-IP、`.NET` 异步 `ConnectEx` 与关闭接管后的回退
+- 首次启动配置向导，设置页可重新运行
+- MCP stdio 服务与 CLI 控制接口
 - GitHub Actions 构建测试，CodeQL 扫描 C#，Dependabot 与 dependency-review 跟踪依赖
 - `main` 禁止强制推送与删除，合并需要 `windows` 与依赖审查检查通过
 - Apache-2.0 许可证

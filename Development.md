@@ -34,6 +34,16 @@ pwsh -NoProfile -File .\build.ps1 -Publish
 
 发布时会补齐 WinUI 编译后的 `.xbf` 与 `.pri`，并移除符号文件。
 
+## MSI 与 MSIX
+
+```powershell
+dotnet tool install --global wix --version 5.0.2
+pwsh -NoProfile -File .\build.ps1 -Publish
+pwsh -NoProfile -File .\installer\build-packages.ps1 -CertThumbprint <证书指纹>
+```
+
+安装包脚本使用 Windows SDK 的 makeappx.exe 与 signtool.exe，生成签名 MSI、MSIX、便携 ZIP 和 SHA-256 校验文件。
+
 ## 测试
 
 ```powershell

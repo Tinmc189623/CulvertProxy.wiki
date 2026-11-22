@@ -8,7 +8,9 @@
 
 ## 获取发布包
 
-到 [Releases](https://github.com/Tinmc189623/CulvertProxy/releases/latest) 下载 `CulvertProxy-win-x64.zip` 和对应的 `.sha256` 文件。
+到 [Releases](https://github.com/Tinmc189623/CulvertProxy/releases/latest) 下载：CulvertProxy-win-x64.zip、CulvertProxy-1.0.2-x64.msi 或 CulvertProxy-1.0.2-x64.msix，以及 CulvertProxy-1.0.2-SHA256SUMS.txt。
+
+MSI 按用户安装到 `%LOCALAPPDATA%\Programs\Nexsteaduser\CulvertProxy`。MSIX 需要先把随包的 `Nexsteaduser-CulvertProxy-Signing.cer` 放入当前用户的受信任根存储；发行签名是自签名开发证书，不是公共 CA。
 
 ```powershell
 Get-FileHash .\CulvertProxy-win-x64.zip -Algorithm SHA256
@@ -20,11 +22,11 @@ Get-FileHash .\CulvertProxy-win-x64.zip -Algorithm SHA256
 - `cli\culvert.exe`：无界面 CLI
 - `docs\`：架构与抗审查部署文档
 
-未签名二进制可能触发 SmartScreen。正式部署前应完成代码签名。
+发行包使用自签名开发证书；MSI 会显示未知发布者，MSIX 需要先信任随包的 `.cer`。正式公共分发应换用 CA 代码签名证书后重签。
 
 ## 首次运行
 
-1. 运行 `CulvertProxy.exe`
+1. 运行 `CulvertProxy.exe`，或在首次启动时按配置向导选择透明接管、上游与 DNS
 2. 打开「代理服务器」，添加上游 SOCKS5 或 HTTP CONNECT
 3. 在「路由规则」中把目标进程、域名或 IP 段指向策略
 4. 回到仪表盘，启动代理

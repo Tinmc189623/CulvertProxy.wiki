@@ -6,6 +6,7 @@
 culvert run [--config <路径>] [--listen <地址:端口>] [--proxy <URL>] [--direct]
 culvert resolve <域名> [--config <路径>]
 culvert check [目标主机:端口] [--config <路径>]
+culvert mcp
 culvert version
 ```
 
@@ -57,3 +58,11 @@ culvert version
 ```
 
 输出 CulvertProxy 版本与 Nexsteaduser 版权信息。
+
+## mcp
+
+通过 stdio 启动 MCP 服务。先启动 CulvertProxy 界面进程，然后把 `cli\culvert.exe mcp` 配置为 MCP 客户端命令。
+
+可用工具：`culvert_status`、`culvert_get_config`、`culvert_list_connections`、`culvert_list_endpoints`、`culvert_list_rules`、`culvert_list_policies`、`culvert_start`、`culvert_stop`、`culvert_reload`、`culvert_test_endpoint`、`culvert_kill_connection`。
+
+MCP 只通过当前用户隔离的命名管道连接界面，不监听网络端口；界面未运行时工具会报错。
