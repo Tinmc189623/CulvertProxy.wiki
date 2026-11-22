@@ -1,3 +1,5 @@
+<img src="assets/culvertproxy-icon.png" width="44" alt="CulvertProxy">
+
 **CulvertProxy**
 
 - [[Home]]
